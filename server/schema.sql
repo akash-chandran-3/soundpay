@@ -28,7 +28,7 @@ ALTER TABLE payment_sessions
 CREATE TABLE IF NOT EXISTS upi_transactions (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
   session_id    VARCHAR(36)  NOT NULL,
-  payer_vpa     VARCHAR(100) NOT NULL,              -- e.g. kesav@mockbank
+  payer_vpa     VARCHAR(100) NOT NULL,              -- e.g. passenger@mockbank
   payee_vpa     VARCHAR(100) NOT NULL,              -- e.g. bus-depot-1@mockbank
   amount_paise  INT UNSIGNED NOT NULL,
   status        ENUM('SUCCESS', 'FAILED') NOT NULL,

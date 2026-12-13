@@ -22,7 +22,7 @@ const { buildPayload, parsePayload, verifySignature } = require('../src/payload/
 const SECRET = 'test-secret';
 const PIN = '1234';
 const SESSION_ID = 'k7qm2xpa9r4t';
-const PAYER = 'kesav@mockbank';
+const PAYER = 'passenger@mockbank';
 
 beforeAll(() => {
   process.env.PAYLOAD_SECRET = SECRET;
@@ -261,8 +261,8 @@ describe('POST /api/session/authorize', () => {
 
   test.each([
     ['missing', undefined],
-    ['no @', 'kesavmockbank'],
-    ['uppercase', 'Kesav@MockBank'],
+    ['no @', 'passengermockbank'],
+    ['uppercase', 'Passenger@MockBank'],
   ])('bad payerVpa (%s) -> 400', async (_label, payerVpa) => {
     const res = await authorize({ payload: validPayload(), pin: PIN, payerVpa });
 
@@ -408,7 +408,7 @@ describe('GET /api/upi/demo-accounts', () => {
     const res = await request(app).get('/api/upi/demo-accounts');
 
     expect(res.status).toBe(200);
-    expect(res.body.accounts.map((a) => a.vpa)).toEqual(['kesav@mockbank', 'lowbalance@mockbank']);
+    expect(res.body.accounts.map((a) => a.vpa)).toEqual(['passenger@mockbank', 'lowbalance@mockbank']);
   });
 });
 

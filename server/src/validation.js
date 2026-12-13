@@ -3,7 +3,7 @@
 const { ROUTE_ID_PATTERN, SESSION_ID_PATTERN } = require('./payload/payload');
 
 const MERCHANT_ID_PATTERN = /^[A-Za-z0-9_-]{1,50}$/;
-// A UPI address (VPA) looks like name@bank, e.g. kesav@mockbank.
+// A UPI address (VPA) looks like name@bank, e.g. passenger@mockbank.
 const VPA_PATTERN = /^[a-z0-9._-]{2,50}@[a-z]{2,30}$/;
 const AMOUNT_PATTERN = /^\d{1,4}(\.\d{1,2})?$/; // "25", "25.5", "25.50"
 const MAX_AMOUNT_PAISE = 100000; // Rs 1,000

@@ -339,7 +339,7 @@ All responses are JSON. Errors always look like `{ "error": "message" }` (402 ad
 | Method & path | Body | Success | Errors |
 |---|---|---|---|
 | `POST /api/session/create` | `{ merchantId, routeId, amount }` – amount in rupees, > 0, ≤ 1000, max 2 decimals; routeId 1–10 of `A-Z a-z 0-9 -` | **201** `{ sessionId, payload, routeId, amountPaise, expiresInSeconds }` | 400 invalid input |
-| `POST /api/session/authorize` | `{ payload, pin, payerVpa }` – payerVpa like `kesav@mockbank` | **200** `{ status: "AUTHORIZED", sessionId, routeId, amountPaise, payerVpa, payeeVpa, rrn, steps }` (takes ~1.5 s: simulated UPI hops) | 400 missing/invalid fields or `Invalid payload` (tampered or malformed), 401 `Wrong PIN`, **402** `Insufficient funds` / `Payment failed` with `{ code, steps }`, 404 session not found, 409 `Already paid` / `Payment already in progress` / failed earlier, 410 `Expired` |
+| `POST /api/session/authorize` | `{ payload, pin, payerVpa }` – payerVpa like `passenger@mockbank` | **200** `{ status: "AUTHORIZED", sessionId, routeId, amountPaise, payerVpa, payeeVpa, rrn, steps }` (takes ~1.5 s: simulated UPI hops) | 400 missing/invalid fields or `Invalid payload` (tampered or malformed), 401 `Wrong PIN`, **402** `Insufficient funds` / `Payment failed` with `{ code, steps }`, 404 session not found, 409 `Already paid` / `Payment already in progress` / failed earlier, 410 `Expired` |
 | `GET /api/session/:id/status` | – | **200** `{ status, routeId, amountPaise, rrn }` – status is `PENDING`, `PROCESSING`, `AUTHORIZED`, `FAILED` or `EXPIRED` | 400 invalid session id, 404 not found |
 | `GET /api/upi/demo-accounts` | – | **200** `{ accounts: [{ vpa, name, balancePaise }] }` (simulated) | – |
 | `GET /api/health` | – | 200 `{ ok: true }` | – |
@@ -385,7 +385,7 @@ sequenceDiagram
 
 | Demo payer VPA | Balance | Result for a ₹25 fare |
 |---|---|---|
-| `kesav@mockbank` | ₹500 | Success, 12-digit RRN |
+| `passenger@mockbank` | ₹500 | Success, 12-digit RRN |
 | `lowbalance@mockbank` | ₹10 | Declined – insufficient funds (402) |
 
 The payee VPA comes from the merchant id (`BUS-DEPOT-1` → `bus-depot-1@mockbank`).

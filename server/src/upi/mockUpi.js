@@ -13,7 +13,7 @@ const { newRrn } = require('../ids');
 
 // Demo payer accounts. Balances are fixed demo values (they don't go down).
 const DEMO_ACCOUNTS = {
-  'kesav@mockbank': { name: 'Kesav (demo)', balancePaise: 50000 }, // Rs 500
+  'passenger@mockbank': { name: 'Passenger (demo)', balancePaise: 50000 }, // Rs 500
   'lowbalance@mockbank': { name: 'Low balance (demo)', balancePaise: 1000 }, // Rs 10
 };
 

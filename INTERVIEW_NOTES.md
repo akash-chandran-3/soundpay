@@ -191,7 +191,7 @@ from the request: even though the payload is signed, the database is the source 
 ## Demo script (2–3 minutes)
 
 1. Terminal: generate a ₹25 ticket for route 4B – point out the countdown and QR.
-2. Phone: Tap to listen → confirmation card → pick `kesav@mockbank` → wrong PIN (401)
+2. Phone: Tap to listen → confirmation card → pick `passenger@mockbank` → wrong PIN (401)
    → right PIN → terminal shows "Payment in progress", then both screens show Paid ✓
    with the same RRN. Walk through the UPI timeline on the phone.
 3. New ticket → pay with `lowbalance@mockbank` → "Payment declined: insufficient

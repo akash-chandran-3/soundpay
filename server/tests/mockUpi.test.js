@@ -4,7 +4,7 @@ const FAST = { stepDelayMs: 0 }; // no waiting in tests
 
 const transfer = {
   txnRef: 'k7qm2xpa9r4t',
-  payerVpa: 'kesav@mockbank',
+  payerVpa: 'passenger@mockbank',
   payeeVpa: 'bus-depot-1@mockbank',
   amountPaise: 2500,
 };

@@ -56,7 +56,7 @@ export default function PassengerPage() {
   const [level, setLevel] = useState(0);
   const [threshold, setThreshold] = useState(DEFAULT_PROXIMITY_THRESHOLD);
   const [accounts, setAccounts] = useState([]); // simulated UPI accounts from the server
-  const [payerVpa, setPayerVpa] = useState('kesav@mockbank');
+  const [payerVpa, setPayerVpa] = useState('passenger@mockbank');
   const [pin, setPin] = useState('');
   const [receipt, setReceipt] = useState(null); // server's reply after a payment attempt
 
